@@ -1,4 +1,4 @@
-Sure, here's the revised Wiki part, incorporating the comments to place each stat in the correct category:
+Sure, here's the formatted version for GitHub with clickable category links:
 
 ---
 
@@ -8,14 +8,14 @@ The **Un-Limited Reborn Mod** for RimWorld removes the limitations on various pa
 
 ### Categories:
 
-- **Apparel**
-- **Combat**
-- **General**
-- **Social**
-- **Work General**
-- **Work Medical**
-- **Work Recipes**
-- **Ideology**
+- [Apparel](#apparel)
+- [Combat](#combat)
+- [General](#general)
+- [Social](#social)
+- [Work General](#work-general)
+- [Work Medical](#work-medical)
+- [Work Recipes](#work-recipes)
+- [Ideology](#ideology)
 
 ---
 
