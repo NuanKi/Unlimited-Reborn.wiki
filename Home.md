@@ -158,7 +158,7 @@ Here are the vanilla limits you need to surpass to make them truly unlimited:
 *Note: Both "normal" and "%" values represent the thresholds that need to be surpassed to achieve unlimited scaling. "Normal" values refer to specific numerical thresholds, while "%" values indicate percentage-based thresholds.*
 
 Example:
-![](https://imgur.com/3TZWsrj)
+![](<blockquote class="imgur-embed-pub" lang="en" data-id="a/yvp770o"  ><a href="//imgur.com/a/yvp770o"></a></blockquote><script async src="//s.imgur.com/min/embed.js" charset="utf-8"></script>)
 
 ### Change Skill Need Factors
 
