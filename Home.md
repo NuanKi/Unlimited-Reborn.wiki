@@ -1,40 +1,75 @@
-Welcome to the Unlimited-Reborn wiki!
+## Welcome to the Unlimited-Reborn Wiki!
 
-# Un-Limited Reborn Mod
-
-The Un-Limited Reborn mod for RimWorld removes the game's inherent limitations on various stats and capacities, enabling bionics and other enhancements to surpass the usual constraints. This modification allows for unprecedented improvements in colonists' abilities, making them capable of extraordinary feats.
+The **Un-Limited Reborn Mod** for RimWorld removes the game's inherent limitations on various stats and capacities, enabling bionics and other enhancements to surpass the usual constraints. This modification allows for unprecedented improvements in colonists' abilities, making them capable of extraordinary feats.
 
 ## Categories
 
 ### Apparel
 - **Description:** Enhancements related to clothing and gear worn by colonists.
+  - **ArmorRatingBase:** MaxValue: Armor rating base
 
 ### Combat
 - **Description:** Improvements and uncapped stats for combat-related activities.
+  - **MeleeHitChance:** CapacityOffsets: Melee hit chance
+  - **MeleeDodgeChance:** CapacityOffsets: Melee dodge chance
+  - **ShootingAccuracyPawn:** CapacityOffsets: Ranged cooldown multiplier
+  - **MortarMissRadius:** CapacityOffsets: Mortar miss radius multiplier
 
 ### General
 - **Description:** General enhancements affecting various non-specific activities and stats.
+  - **ForagedNutritionPerDay:** CapacityFactors: Foraged food amount
+  - **PainShockThreshold:** MaxValue: Pain shock threshold
 
 ### Social
 - **Description:** Enhancements impacting social interactions, trade, and interactions with animals.
+  - **NegotiationAbility:** CapacityFactors: Negotiation ability
+  - **ArrestSuccessChance:** MaxValue: Arrest success chance, CapacityFactors: Arrest success chance
+  - **TradePriceImprovement:** MaxValue: Trade price improvement, CapacityFactors: Trade price improvement
+  - **SocialImpact:** CapacityFactors: Social impact
+  - **TameAnimalChance:** CapacityFactors: Tame animal chance
+  - **TrainAnimalChance:** CapacityFactors: Train animal chance
 
 ### Work General
 - **Description:** General work-related enhancements, affecting a wide range of activities and efficiencies.
+  - **MiningSpeed:** CapacityFactors: Mining speed
+  - **DeepDrillingSpeed:** CapacityFactors: Deep drilling speed
+  - **MiningYield:** MaxValue: Mining yield, CapacityFactors: Mining yield
+  - **SmoothingSpeed:** CapacityFactors: Smoothing speed
+  - **IntellectualSkillBase:** CapacityFactors: Intellectual skill base
+  - **AnimalGatherSpeed:** CapacityFactors: Animal gather speed
+  - **AnimalGatherYield:** MaxValue: Animal gather yield, CapacityFactors: Animal gather yield
+  - **PlantWorkSpeed:** CapacityFactors: Plant work speed
+  - **PlantHarvestYield:** MaxValue: Plant harvest yield, CapacityFactors: Plant harvest yield
+  - **DrugHarvestYield:** MaxValue: Drug harvest yield
+  - **ConstructionSpeed:** CapacityFactors: Construction speed
+  - **ConstructSuccessChance:** MaxValue: Construct success chance, CapacityFactors: Construct success chance
+  - **FixBrokenDownBuildingSuccessChance:** MaxValue: Repair success chance, CapacityFactors: Repair success chance
+  - **ReadingSpeed:** CapacityFactors: Reading speed
 
 ### Work Medical
 - **Description:** Medical work enhancements, including surgery, tending, and overall medical efficiency.
+  - **MedicalTendSpeed:** CapacityFactors: Medical tend speed
+  - **MedicalTendQuality:** CapacityFactors: Medical tend quality
+  - **MedicalOperationSpeed:** CapacityFactors: Medical operation speed
+  - **MedicalSurgerySuccessChance:** CapacityFactors: Medical surgery success chance
 
 ### Work Recipes
 - **Description:** Enhancements related to cooking, drug synthesis, and other recipe-based activities.
+  - **SmeltingSpeed:** CapacityFactors: Smelting speed
+  - **GeneralLaborSpeed:** CapacityFactors: General labor speed
+  - **DrugSynthesisSpeed:** CapacityFactors: Drug synthesis speed
+  - **CookSpeed:** CapacityOffsets: Cooking speed
+  - **DrugCookingSpeed:** CapacityFactors: Drug cooking speed
+  - **ButcherySpeedBase:** CapacityFactors: Butchery speed base
+  - **ButcheryEfficiencyBase:** MaxValue: Butchery efficiency base, CapacityFactors: Butchery efficiency base
 
 ### Ideology
-- **Description:** Enhancements and uncapped stats related to Ideology-specific activities and roles.
+- **Description:** Enhancements and uncapped stats related to Ideology-specific activities and roles. If the **Ideology** mod is installed, the following stats are also affected:
+  - **ConversionPower:** CapacityFactors: Conversion power
+  - **SuppressionPower:** MaxValue: Suppression power
+  - **HackingSpeed:** CapacityFactors: Hacking speed
 
-## Technical Details
-
-The mod works by removing both the "limit" on capacities and the "maxValue" constraints on stats. Here's how they function:
-- **Limit Removal:** For pawn capacities like manipulation, sight, etc., this mod removes the limits, allowing them to scale without restrictions.
-- **MaxValue Removal:** Even with the limits removed, certain stats have a maximum value that they cannot surpass. This mod also eliminates these maxValue constraints, enabling stats to exceed their usual maximums.
+---
 
 ## Pawn Capacities and Their Descriptions
 - **Blood Filtration:** Ability to fight off diseases, affecting consciousness and immunity gain speed.
@@ -50,6 +85,9 @@ The mod works by removing both the "limit" on capacities and the "maxValue" cons
 - **Talking:** Capacity for speech, directly affected by consciousness.
 
 ## Affected Stats and Their Descriptions
+
+Here are the stats that are affected by the Un-Limited Reborn mod, along with their descriptions:
+
 - **Animal Gather Speed:** Speed of gathering resources from animals.
 - **Animal Gather Yield:** Yield percentage when gathering resources from animals.
 - **Arrest Success Chance:** Effectiveness in arresting people.
@@ -87,6 +125,14 @@ The mod works by removing both the "limit" on capacities and the "maxValue" cons
 - **Train Animal Chance:** Base chance of training an animal.
 - **Pruning Speed:** Speed of pruning the Gauranlen tree.
 
+---
+
+## Technical Details
+
+The mod works by removing both the "limit" on capacities and the "maxValue" constraints on stats. Here's how they function:
+- **Limit Removal:** For pawn capacities like manipulation, sight, etc., this mod removes the limits, allowing them to scale without restrictions.
+- **MaxValue Removal:** Even with the limits removed, certain stats have a maximum value that they cannot surpass. This mod also eliminates these maxValue constraints, enabling stats to exceed their usual maximums.
+
 ## Advanced Settings
 
 These settings can break your game with extremely high values, but issues can be fixed by disabling the option that caused the problem and restarting the game.
@@ -100,7 +146,7 @@ In the Un-Limited Reborn mod:
 
 ### Change Skill Need Factors
 
-In RimWorld, some stats depend on the skill level of a colonist, where each level can have a specific value assigned to it. Traditionally, this is done using a detailed list of values for each skill level from 0 to 20. In the detailed list, you usually get big bonuses at lower levels and smaller bonuses at higher levels. Changing to a linear system can make your pawns a little worse at lower skill levels but allows for indefinite scaling as their skills increase. The stats using this are generally capped at 113% at level 20, while with the linear system, this is increased to 125%, making your pawns better at higher levels.
+In RimWorld, some stats depend on the skill level of a colonist, where each level can have a specific value assigned to it. Traditionally, this is done using a detailed list of values for each skill level from 0 to 20. In the detailed list, you usually get big bonuses at lower levels and smaller bonuses at higher levels. Changing to a linear system can make your pawns a little worse at lower skill levels but allows for indefinite scaling as their skills increase. The stats using this are generally capped at 113% at level 20, while with the linear system, this is increased to 125%, making your pawns a little better at higher levels.
 
 In the Un-Limited Reborn mod:
 - **Change Skill Need Factors:** This setting changes the calculation method from using specific values for each level to a linear system. Instead of having predefined values for levels 0 to 20, it introduces a base value and a bonus per level. This means that as a colonist's skill level increases, the stat continues to improve in a linear fashion without being capped at level 20.
@@ -111,3 +157,4 @@ Examples of Stats Affected:
 - **Plant Harvest Yield:** The yield from harvesting plants scales linearly with the Plants skill.
 - **Construct Success Chance:** The chance of successful construction scales with the Construction skill.
 - **Medical Surgery Success Chance:** The chance of a successful surgery scales linearly with the Medicine skill, allowing for more reliable medical procedures as the skill increases indefinitely.
+---
