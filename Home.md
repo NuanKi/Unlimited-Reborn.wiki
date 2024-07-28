@@ -144,6 +144,19 @@ A PostProcessCurve in RimWorld is a way to adjust how a particular stat scales w
 In the Un-Limited Reborn mod:
 - **Unlimited PostProcessCurve:** This setting removes the restrictions on the curve, allowing stats to grow indefinitely without being capped. It ensures that as a colonist's relevant factors increase, the stat continues to scale up without hitting a maximum limit. This is useful for stats like Melee Hit Chance, Melee Dodge Chance, and Shooting Accuracy.
 
+Here are the vanilla limits you need to surpass to make them truly unlimited:
+
+| **Stat**                | **Value**           | **Result**                             |
+|-------------------------|---------------------|----------------------------------------|
+| **Melee Hit Chance**    | 60 (normal)         | 98% melee hit chance                   |
+| **Melee Dodge Chance**  | 60 (normal)         | 50% melee dodge chance                 |
+| **Shooting Accuracy**   | 60 (normal)         | 99.9% shooting accuracy                |
+| **Hunting Stealth**     | 1.0 (%) = 100%      | 90% hunting stealth                    |
+| **Medical Tend Quality**| 4.0 (%) = 400%      | 200% medical tend quality              |
+| **Cooking Speed**       | 20 (normal)         | 160% cooking speed                     |
+
+*Note: Both "normal" and "%" values represent the thresholds that need to be surpassed to achieve unlimited scaling. "Normal" values refer to specific numerical thresholds, while "%" values indicate percentage-based thresholds.*
+
 ### Change Skill Need Factors
 
 In RimWorld, some stats depend on the skill level of a colonist, where each level can have a specific value assigned to it. Traditionally, this is done using a detailed list of values for each skill level from 0 to 20. In the detailed list, you usually get big bonuses at lower levels and smaller bonuses at higher levels. Changing to a linear system can make your pawns a little worse at lower skill levels but allows for indefinite scaling as their skills increase. The stats using this are generally capped at 113% at level 20, while with the linear system, this is increased to 125%, making your pawns a little better at higher levels.
