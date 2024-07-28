@@ -77,6 +77,19 @@ The **Un-Limited Reborn Mod** for RimWorld removes the game's inherent limitatio
 
 ---
 
+## Pawn Capacities and Their Descriptions
+- **Blood Filtration:** Ability to fight off diseases, affecting consciousness and immunity gain speed.
+- **Blood Pumping:** Efficiency in moving blood, affecting consciousness and movement.
+- **Breathing:** Ability to breathe, affecting consciousness and movement.
+- **Consciousness:** State of awareness, with consciousness lost below 30% and death at 0%.
+- **Digestion:** Efficiency in converting food into energy, influencing rest rate.
+- **Eating:** Ability to consume food.
+- **Hearing:** Ability to detect sound waves, improving social and trade prices.
+- **Manipulation:** Ability to physically interact with objects, affected by consciousness and hand/arm effectiveness.
+- **Moving:** Ability to move, directly affected by consciousness.
+- **Sight:** Ability to see.
+- **Talking:** Capacity for speech, directly affected by consciousness.
+
 ## Affected Stats and Their Descriptions
 
 Here are the stats that are affected by the Un-Limited Reborn mod, along with their descriptions:
@@ -125,19 +138,6 @@ Here are the stats that are affected by the Un-Limited Reborn mod, along with th
 The mod works by removing both the "limit" on capacities and the "maxValue" constraints on stats. Here's how they function:
 - **Limit Removal:** For pawn capacities like manipulation, sight, etc., this mod removes the limits, allowing them to scale without restrictions.
 - **MaxValue Removal:** Even with the limits removed, certain stats have a maximum value that they cannot surpass. This mod also eliminates these maxValue constraints, enabling stats to exceed their usual maximums.
-
-## Pawn Capacities and Their Descriptions
-- **Blood Filtration:** Ability to fight off diseases, affecting consciousness and immunity gain speed.
-- **Blood Pumping:** Efficiency in moving blood, affecting consciousness and movement.
-- **Breathing:** Ability to breathe, affecting consciousness and movement.
-- **Consciousness:** State of awareness, with consciousness lost below 30% and death at 0%.
-- **Digestion:** Efficiency in converting food into energy, influencing rest rate.
-- **Eating:** Ability to consume food.
-- **Hearing:** Ability to detect sound waves, improving social and trade prices.
-- **Manipulation:** Ability to physically interact with objects, affected by consciousness and hand/arm effectiveness.
-- **Moving:** Ability to move, directly affected by consciousness.
-- **Sight:** Ability to see.
-- **Talking:** Capacity for speech, directly affected by consciousness.
 
 ## Advanced Settings
 
