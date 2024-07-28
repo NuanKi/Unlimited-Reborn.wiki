@@ -1,10 +1,4 @@
-Got it, let's organize the categories and affected stats more clearly to avoid redundancy. I'll separate the detailed descriptions from the list of categories to ensure everything is concise and distinct.
-
----
-
 ## Welcome to the Unlimited-Reborn Wiki!
-
-# Un-Limited Reborn Mod
 
 The **Un-Limited Reborn Mod** for RimWorld removes the game's inherent limitations on various stats and capacities, enabling bionics and other enhancements to surpass the usual constraints. This modification allows for unprecedented improvements in colonists' abilities, making them capable of extraordinary feats.
 
