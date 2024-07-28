@@ -146,9 +146,7 @@ In the Un-Limited Reborn mod:
 
 ### Change Skill Need Factors
 
-In RimWorld, some stats depend on the skill level of a colonist, where each level can have a specific value assigned to it. Traditionally, this is done using a detailed list of values for each skill level from 0 to 20. In the detailed list, you usually get big bonuses at lower levels and smaller bonuses at higher levels. Changing to a linear system can make your pawns a little worse at lower skill levels but allows for indefinite scaling as their skills increase. The stats using this are generally capped at 113% at level 20, while with the linear system, this is increased to 125%, making your pawns
-
- better at higher levels.
+In RimWorld, some stats depend on the skill level of a colonist, where each level can have a specific value assigned to it. Traditionally, this is done using a detailed list of values for each skill level from 0 to 20. In the detailed list, you usually get big bonuses at lower levels and smaller bonuses at higher levels. Changing to a linear system can make your pawns a little worse at lower skill levels but allows for indefinite scaling as their skills increase. The stats using this are generally capped at 113% at level 20, while with the linear system, this is increased to 125%, making your pawns a little better at higher levels.
 
 In the Un-Limited Reborn mod:
 - **Change Skill Need Factors:** This setting changes the calculation method from using specific values for each level to a linear system. Instead of having predefined values for levels 0 to 20, it introduces a base value and a bonus per level. This means that as a colonist's skill level increases, the stat continues to improve in a linear fashion without being capped at level 20.
