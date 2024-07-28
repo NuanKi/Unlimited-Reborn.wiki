@@ -134,6 +134,7 @@ The mod works by removing both the "limit" on capacities and the "maxValue" cons
 - **MaxValue Removal:** Even with the limits removed, certain stats have a maximum value that they cannot surpass. This mod also eliminates these maxValue constraints, enabling stats to exceed their usual maximums.
 
 ## Advanced Settings
+---
 
 These settings can break your game with extremely high values, but issues can be fixed by disabling the option that caused the problem and restarting the game.
 ---
