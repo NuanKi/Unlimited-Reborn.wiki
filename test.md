@@ -134,18 +134,15 @@ The mod works by removing both the "limit" on capacities and the "maxValue" cons
 - **MaxValue Removal:** Even with the limits removed, certain stats have a maximum value that they cannot surpass. This mod also eliminates these maxValue constraints, enabling stats to exceed their usual maximums.
 
 ## Advanced Settings
----
 
 These settings can break your game with extremely high values, but issues can be fixed by disabling the option that caused the problem and restarting the game.
----
 
 ### Unlimited PostProcessCurve
 
 A PostProcessCurve in RimWorld is a way to adjust how a particular stat scales with various factors, typically based on a curve defined by multiple points. This curve can modify the value of a stat at different levels, allowing for non-linear scaling.
 
 In the Un-Limited Reborn mod:
-
-**Unlimited PostProcessCurve:** This setting removes the restrictions on the curve, allowing stats to grow indefinitely without being capped. It ensures that as a colonist's relevant factors increase, the stat continues to scale up without hitting a maximum limit. This is useful for stats like Melee Hit Chance, Melee Dodge Chance, and Shooting Accuracy.
+- **Unlimited PostProcessCurve:** This setting removes the restrictions on the curve, allowing stats to grow indefinitely without being capped. It ensures that as a colonist's relevant factors increase, the stat continues to scale up without hitting a maximum limit. This is useful for stats like Melee Hit Chance, Melee Dodge Chance, and Shooting Accuracy.
 
 Here are the vanilla limits you need to surpass to make them truly unlimited:
 
@@ -158,7 +155,7 @@ Here are the vanilla limits you need to surpass to make them truly unlimited:
 | **Medical Tend Quality**| 4.0 (%) = 400%      | 200% medical tend quality              |
 | **Cooking Speed**       | 20 (normal)         | 160% cooking speed                     |
 
-*Note: Both "normal" and "%" values represent the thresholds that need to be surpassed to achieve unlimited scaling. "Normal" values refer to specific numerical thresholds, while "%" values indicate percentage-based thresholds.*
+*Footnote: Both "normal" and "%" values represent the thresholds that need to be surpassed to achieve unlimited scaling. "Normal" values refer to specific numerical thresholds, while "%" values indicate percentage-based thresholds.*
 
 ### Change Skill Need Factors
 
