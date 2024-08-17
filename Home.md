@@ -68,10 +68,14 @@ The **Un-Limited Reborn Mod** for RimWorld removes the game's inherent limitatio
   - **ConversionPower:** CapacityFactors: Conversion power
   - **SuppressionPower:** MaxValue: Suppression power
   - **HackingSpeed:** CapacityFactors: Hacking speed
-
 ---
 
-## Pawn Capacities and Their Descriptions
+## Technical Details
+
+The mod works by removing both the "limit" on capacities and the "maxValue" constraints on stats. Here's how they function:
+- **Limit Removal:** For pawn capacities like manipulation, sight, etc., this mod removes the limits, allowing them to scale without restrictions.
+- **MaxValue Removal:** Even with the limits removed, certain stats have a maximum value that they cannot surpass. This mod also eliminates these maxValue constraints, enabling stats to exceed their usual maximums.
+### Pawn Capacities and Their Descriptions
 - **Blood Filtration:** Ability to fight off diseases, affecting consciousness and immunity gain speed.
 - **Blood Pumping:** Efficiency in moving blood, affecting consciousness and movement.
 - **Breathing:** Ability to breathe, affecting consciousness and movement.
@@ -83,55 +87,6 @@ The **Un-Limited Reborn Mod** for RimWorld removes the game's inherent limitatio
 - **Moving:** Ability to move, directly affected by consciousness.
 - **Sight:** Ability to see.
 - **Talking:** Capacity for speech, directly affected by consciousness.
-
-## Affected Stats and Their Descriptions
-
-Here are the stats that are affected by the Un-Limited Reborn mod, along with their descriptions:
-
-- **Animal Gather Speed:** Speed of gathering resources from animals.
-- **Animal Gather Yield:** Yield percentage when gathering resources from animals.
-- **Arrest Success Chance:** Effectiveness in arresting people.
-- **Butchery Efficiency:** Amount of meat produced when butchering.
-- **Butchery Speed:** Speed of butchering creatures.
-- **Carrying Capacity:** Amount of stuff carried.
-- **Construct Success Chance:** Chance of successful construction.
-- **Construction Speed:** Speed of constructing and repairing buildings.
-- **Cooking Speed:** Speed of cooking meals.
-- **Deep Drilling Speed:** Speed of extracting underground resources.
-- **Drug Cooking Speed:** Speed of brewing beer, tea, and simple drugs.
-- **Drug Synthesis Speed:** Speed of synthesizing complex chemical drugs.
-- **Eating Speed:** Multiplier on eating speed.
-- **Foraged Food Amount:** Amount of nutrition foraged per day while traveling.
-- **General Labor Speed:** Speed of general labor activities.
-- **Hacking Speed:** Speed of hacking into computer terminals.
-- **Mechanoid Shredding Efficiency:** Amount of materials yielded from shredding mechanoids.
-- **Mechanoid Shredding Speed:** Speed of shredding mechanoids.
-- **Medical Operation Speed:** Speed of performing medical operations.
-- **Medical Surgery Success Chance:** Likelihood of successful surgeries.
-- **Medical Tend Quality:** Base quality of tending wounds and illnesses.
-- **Medical Tend Speed:** Speed of tending wounds and illnesses.
-- **Melee Hit Chance:** Chance to hit a target in melee.
-- **Mining Speed:** Speed of mining walls.
-- **Mining Yield:** Percentage of mined resources produced.
-- **Mortar Miss Radius Multiplier:** Multiplier on mortar miss radius.
-- **Plant Harvest Yield:** Yield when harvesting plants.
-- **Plant Work Speed:** Speed of sowing and harvesting plants.
-- **Repair Success Chance:** Chance of successfully repairing broken buildings.
-- **Research Speed:** Speed of performing research.
-- **Shooting Accuracy:** Base chance to not miss per cell of shot distance.
-- **Smelting Speed:** Speed of smelting items.
-- **Smoothing Speed:** Speed of smoothing stone floors and walls.
-- **Tame Animal Chance:** Base chance of taming an animal.
-- **Train Animal Chance:** Base chance of training an animal.
-- **Pruning Speed:** Speed of pruning the Gauranlen tree.
-
----
-
-## Technical Details
-
-The mod works by removing both the "limit" on capacities and the "maxValue" constraints on stats. Here's how they function:
-- **Limit Removal:** For pawn capacities like manipulation, sight, etc., this mod removes the limits, allowing them to scale without restrictions.
-- **MaxValue Removal:** Even with the limits removed, certain stats have a maximum value that they cannot surpass. This mod also eliminates these maxValue constraints, enabling stats to exceed their usual maximums.
 
 ## Advanced Settings
 
