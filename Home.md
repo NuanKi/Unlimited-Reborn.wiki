@@ -68,11 +68,11 @@ The **Un-Limited Reborn Mod** for RimWorld removes the game's inherent limitatio
   - **ConversionPower:** CapacityFactors: Conversion power
   - **SuppressionPower:** MaxValue: Suppression power
   - **HackingSpeed:** CapacityFactors: Hacking speed
----
 
 ### Extra
 - **Description:** Miscellaneous upgrades and modifications that I thought would be a good addition. Here are the additions:
   - **Pruning Conection Strength:** You can now modify the connection strength gain per hour for Pruning in real-time.
+---
 
 ## Technical Details
 
