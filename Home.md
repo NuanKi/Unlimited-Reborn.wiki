@@ -70,6 +70,10 @@ The **Un-Limited Reborn Mod** for RimWorld removes the game's inherent limitatio
   - **HackingSpeed:** CapacityFactors: Hacking speed
 ---
 
+### Extra
+- **Description:** Miscellaneous upgrades and modifications that I thought would be a good addition. Here are the additions:
+ - ** Pruning Conection Strength: ** You can now modify the connection strength gain per hour for Pruning in real-time.
+
 ## Technical Details
 
 The mod works by removing both the "limit" on capacities and the "maxValue" constraints on stats. Here's how they function:
@@ -125,4 +129,7 @@ Examples of Stats Affected:
 - **Plant Harvest Yield:** The yield from harvesting plants scales linearly with the Plants skill.
 - **Construct Success Chance:** The chance of successful construction scales with the Construction skill.
 - **Medical Surgery Success Chance:** The chance of a successful surgery scales linearly with the Medicine skill, allowing for more reliable medical procedures as the skill increases indefinitely.
+
+New Feature:
+Real-Time Modifications: You can now modify the Base Value and Bonus Per Level in real-time (midgame) when Change Calculation Type is enabled. This provides greater flexibility.
 ---
