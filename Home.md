@@ -122,6 +122,7 @@ In RimWorld, some stats depend on the skill level of a colonist, where each leve
 
 In the Un-Limited Reborn mod:
 - **Change Skill Need Factors:** This setting changes the calculation method from using specific values for each level to a linear system. Instead of having predefined values for levels 0 to 20, it introduces a base value and a bonus per level. This means that as a colonist's skill level increases, the stat continues to improve in a linear fashion without being capped at level 20.
+- **New Feature:** Real-Time Modifications: You can now modify the Base Value and Bonus Per Level in real-time (midgame) when Change Calculation Type is enabled. This provides greater flexibility.
 
 Examples of Stats Affected:
 - **Mining Yield:** Instead of having a specific value for each skill level, the yield now increases linearly based on the miner's skill level.
@@ -130,6 +131,5 @@ Examples of Stats Affected:
 - **Construct Success Chance:** The chance of successful construction scales with the Construction skill.
 - **Medical Surgery Success Chance:** The chance of a successful surgery scales linearly with the Medicine skill, allowing for more reliable medical procedures as the skill increases indefinitely.
 
-New Feature:
-Real-Time Modifications: You can now modify the Base Value and Bonus Per Level in real-time (midgame) when Change Calculation Type is enabled. This provides greater flexibility.
+
 ---
