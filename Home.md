@@ -1,10 +1,19 @@
-## Welcome to the Unlimited-Reborn Wiki!
+# Welcome to the Unlimited-Reborn Wiki!
 
 **Un-Limited Reborn** removes RimWorld’s built-in caps on certain **stats** and **Pawn Capacity-based stat scaling**, letting bionics, genes, hediffs, and other bonuses keep scaling beyond vanilla ceilings.
 
 This Wiki documents **all mod settings**, split into:
-- **Normal settings** (safe defaults): RemoveMaxValue + RemoveLimit
-- **Advanced settings** (optional / can get extreme): Unlimited PostProcessCurves + Change Skill Need Factors + Pruning Connection Strength
+- **Normal settings** (safe defaults): **RemoveMaxValue** + **RemoveLimit**
+- **Advanced settings** (optional / can get extreme): **Unlimited PostProcessCurves** + **Change Skill Need Factors** + **Pruning Connection Strength**
+
+---
+
+## Quick navigation
+- [Settings overview](#settings-overview)
+- [Normal settings: what gets uncapped?](#normal-settings-what-gets-uncapped)
+- [Patched stats (normal settings)](#patched-stats-normal-settings)
+- [Advanced settings](#advanced-settings)
+- [Technical notes](#technical-notes-how-the-mod-works)
 
 ---
 
@@ -52,9 +61,12 @@ Legend:
 - **🔓 Limit** = Pawn Capacity “Max” inside stats removed
 - **🧱🔓 Both** = both behaviors apply
 
+> Tip: the sections below are collapsible so the Home page stays readable.
+
 ---
 
-# Apparel
+<details>
+<summary><strong>Apparel</strong></summary>
 
 | Stat | Patch | What it affects |
 |---|---|---|
@@ -62,15 +74,18 @@ Legend:
 
 Armor reference: https://rimworldwiki.com/wiki/Armor_-_Sharp
 
+</details>
+
 ---
 
-# Combat
+<details>
+<summary><strong>Combat</strong></summary>
 
 | Stat | Patch | What it affects |
 |---|---|---|
 | **MeleeHitChance** | 🔓 | Base chance to hit a target in melee (before the target’s dodge resolves the outcome). |
 | **MeleeDodgeChance** | 🧱🔓 | Chance to dodge an incoming melee attack; vanilla includes a maximum allowed value for the stat. |
-| **ShootingAccuracyPawn** | 🔓 | Pawn ranged accuracy-related stat used in pawn combat calculations (uncapping allows further scaling from Pawn Capacities where limited). |
+| **ShootingAccuracyPawn** | 🔓 | Pawn ranged accuracy stat used in pawn combat calculations (uncapping allows further scaling from Pawn Capacities where limited). |
 | **MortarMissRadiusFactor** | 🔓 | Multiplier on a pawn’s mortar miss radius; lower = more accurate shells. |
 
 Refs:
@@ -78,9 +93,12 @@ Refs:
 - https://rimworldwiki.com/wiki/Melee_Dodge_Chance
 - https://rimworldwiki.com/wiki/Mortar_Miss_Radius_Multiplier
 
+</details>
+
 ---
 
-# General
+<details>
+<summary><strong>General</strong></summary>
 
 | Stat | Patch | What it affects |
 |---|---|---|
@@ -91,9 +109,12 @@ Refs:
 - https://rimworldwiki.com/wiki/Foraged_Food_Amount
 - https://rimworldwiki.com/wiki/Pain_Shock_Threshold
 
+</details>
+
 ---
 
-# Social
+<details>
+<summary><strong>Social</strong></summary>
 
 | Stat | Patch | What it affects |
 |---|---|---|
@@ -112,9 +133,12 @@ Refs:
 - https://rimworldwiki.com/wiki/Tame_Animal_Chance
 - https://rimworldwiki.com/wiki/Train_Animal_Chance
 
+</details>
+
 ---
 
-# Work: General
+<details>
+<summary><strong>Work: General</strong></summary>
 
 | Stat | Patch | What it affects |
 |---|---|---|
@@ -146,9 +170,12 @@ Refs:
 - https://rimworldwiki.com/wiki/Repair_Success_Chance
 - https://rimworldwiki.com/wiki/Reading_Speed
 
+</details>
+
 ---
 
-# Work: Medical
+<details>
+<summary><strong>Work: Medical</strong></summary>
 
 | Stat | Patch | What it affects |
 |---|---|---|
@@ -163,9 +190,12 @@ Refs:
 - https://rimworldwiki.com/wiki/Medical_Operation_Speed
 - https://rimworldwiki.com/wiki/Medical_Surgery_Success_Chance
 
+</details>
+
 ---
 
-# Work: Recipes / Production
+<details>
+<summary><strong>Work: Recipes / Production</strong></summary>
 
 | Stat | Patch | What it affects |
 |---|---|---|
@@ -186,9 +216,12 @@ Refs:
 - https://rimworldwiki.com/wiki/Butchery_Speed
 - https://rimworldwiki.com/wiki/Butchery_Efficiency
 
+</details>
+
 ---
 
-# Ideology (only if the Ideology DLC is active)
+<details>
+<summary><strong>Ideology (only if the Ideology DLC is active)</strong></summary>
 
 | Stat | Patch | What it affects |
 |---|---|---|
@@ -201,9 +234,12 @@ Refs:
 - https://rimworldwiki.com/wiki/Suppression_Power
 - https://rimworldwiki.com/wiki/Hacking_Speed
 
+</details>
+
 ---
 
-# Odyssey (only if the Odyssey DLC is active)
+<details>
+<summary><strong>Odyssey (only if the Odyssey DLC is active)</strong></summary>
 
 | Stat | Patch | What it affects |
 |---|---|---|
@@ -214,14 +250,194 @@ Refs:
 - https://rimworldwiki.com/wiki/Vacuum_Resistance
 - https://rimworldwiki.com/wiki/Piloting_Ability
 
+</details>
+
 ---
 
-## Extra
+## Advanced Settings
 
-### Pruning Connection Strength
-You can modify the **connection strength gain per hour** for Gauranlen pruning (mid-save) when the feature is enabled.
+> These can break balance hard and create extreme numbers. If something goes wrong:
+> 1) disable the advanced option,
+> 2) restart RimWorld,
+> 3) retest with smaller values.
 
-> Note: This is separate from **Pruning Speed** stat scaling. This option changes the *base connection gain constant* used by pruning.
+---
+
+<details>
+<summary><strong>Unlimited PostProcessCurves</strong></summary>
+
+### What a PostProcessCurve is (vanilla)
+A **PostProcessCurve** is a curve (a list of points) applied to a stat **after all other calculations** are finished. It’s commonly used for diminishing returns / soft caps, so stats flatten out at high values.
+
+Important detail: RimWorld uses a **SimpleCurve**, meaning it connects points with **straight line segments**. So between any two points, the value is interpolated along that straight segment.
+
+Reference:
+- https://rimworldwiki.com/wiki/Property:Post_Process_Curve
+
+---
+
+### Vanilla curve endpoints (the point you must surpass)
+Your added point only matters **after the pawn’s pre-curve stat exceeds the last vanilla X value**.
+
+These are the *last vanilla points* (X → Y) for the stats this mod extends:
+
+| Stat | Vanilla last curve point (X, Y) | What the Y value means |
+|---|---:|---|
+| **Melee Hit Chance** | (60, 0.98) | Caps at **98%** hit chance after curve |
+| **Melee Dodge Chance** | (60, 0.50) | Caps at **50%** dodge chance after curve |
+| **Shooting Accuracy (Pawn)** | (60, 0.999) | Caps near **99.9%** after curve |
+| **Hunting Stealth** | (1.0, 0.90) | Caps at **90%** hunting stealth |
+| **Medical Tend Quality** | (4.0, 2.0) | Caps at **200%** (since 1.0 = 100%) |
+| **Cooking Speed** | (20, 1.6) | Caps at **160%** from the curve stage |
+
+(These points are visible on RimWorld Wiki’s stat pages / stat definition pages.)
+
+---
+
+### How the settings work in Un-Limited Reborn (important)
+Each PostProcess setting is **two numbers**:
+
+**(Point 1, Point 2)**
+
+Un-Limited Reborn extends the vanilla curve by **adding ONE extra point after the last vanilla point**.
+
+- **Point 1 (X)** = the stat’s **pre-curve** value (input into the curve)
+- **Point 2 (Y)** = the curve’s **output** at that value
+
+So you can think of it like:
+- Vanilla curve has its last point (example: Shooting Accuracy ends at **(60, 0.999)**).
+- Your setting adds a new end point, like **(100, 1.0)**.
+- Between the last vanilla point and your added point, RimWorld interpolates between the two points (straight-line interpolation).
+
+It’s not “auto-fitted” into a new equation — it behaves like adding a normal final curve point.
+
+---
+
+### Concrete example (why defaults can feel weak)
+If vanilla effectively flattens at **(60, 0.999)** and you set:
+- **(100, 1.0)**
+
+Then from 60 → 100 you’re only increasing from ~99.9% → 100%, so it may feel like “nothing changed” unless you check the numbers carefully.
+
+If instead you set:
+- **(100, 5)**
+
+Then:
+- At pre-curve 60 → output is ~0.999 (~99.9%)
+- At pre-curve 100 → output is 5 (500%)
+- Between 60 and 100, it ramps up sharply toward 500%
+
+**TL;DR tuning:**
+- Want a **higher ceiling**? Raise **Point 2 (Y)**.
+- Want the “unlimited” part to kick in **later**? Raise **Point 1 (X)**.
+- You won’t notice changes unless you exceed the **last vanilla X value** for that stat’s curve.
+
+---
+
+### Default mod values (safe presets)
+All values are (Point 1, Point 2):
+
+| Stat | Default added point |
+|---|---|
+| **Melee Hit Chance** | **(100, 1.0)** |
+| **Melee Dodge Chance** | **(100, 1.0)** |
+| **Shooting Accuracy (Pawn)** | **(100, 1.0)** |
+| **Hunting Stealth** | **(2.0, 1.0)** |
+| **Medical Tend Quality** | **(10, 5)** |
+| **Cooking Speed** | **(100, 3)** |
+
+---
+
+### “Why didn’t changing it do anything?”
+Common reasons:
+- You haven’t exceeded the last vanilla point yet (example: melee curves often “finish” around 60).
+- PostProcessCurve edits may require a restart to fully re-apply (depends on load order / how patches get applied).
+- Another mod may be overriding the same curve.
+
+</details>
+
+---
+
+<details>
+<summary><strong>Change Skill Need Factors (Linear skill scaling)</strong></summary>
+
+### What Skill Need Factors are (vanilla)
+Some stats scale by skill using a fixed list of values for skill levels 0–20:
+- “This stat is multiplied by this skill depending on level.”
+
+Reference:
+- https://rimworldwiki.com/wiki/Property:Skill_Need_Factors
+
+This tends to give bigger gains at low levels and smaller gains near 20.
+
+---
+
+### What this setting does
+This setting converts selected stats to a **linear** model:
+
+**Final factor = Base + (BonusPerLevel × SkillLevel)**
+
+This matches the idea of RimWorld’s linear skill scaling properties:
+- https://rimworldwiki.com/wiki/Property:Skill_Base_Factor
+- https://rimworldwiki.com/wiki/Property:Skill_Bonus_Factor
+
+---
+
+### Why use it?
+- Predictable scaling (every skill level matters equally)
+- Can scale beyond skill 20 (especially if another mod/system allows higher skills)
+- In this mod: Base and Bonus can be adjusted **mid-save** when enabled
+
+---
+
+### Default mod values (Base / Bonus per level)
+
+| Stat | Skill | Base | Bonus/level |
+|---|---|---:|---:|
+| Mining Yield | Mining | 0.75 | 0.025 |
+| Animal Gather Yield | Animals | 0.75 | 0.025 |
+| Fishing Yield | Animals | 0.75 | 0.025 |
+| Plant Harvest Yield | Plants | 0.75 | 0.025 |
+| Pruning Speed | Plants | 0.92 | 0.01 |
+| Construct Success Chance | Construction | 0.75 | 0.025 |
+| Repair Success Chance | Construction | 0.75 | 0.025 |
+| Medical Surgery Success Chance | Medicine | 0.10 | 0.075 |
+
+Tip:
+- If pawns feel too weak early, raise **Base**.
+- If you want stronger late-game scaling, raise **Bonus/level**.
+
+</details>
+
+---
+
+<details>
+<summary><strong>Pruning Connection Strength (Real-time gain)</strong></summary>
+
+This option changes the **connection strength gain per hour** while pruning Gauranlen trees.
+
+### How pruning gain works (vanilla)
+- There is a **4-hour cooldown** between pruning sessions.
+- Base connection gain per hour is tied to **Pruning Speed** and a Plants-skill-based multiplier.
+
+Reference:
+- https://rimworldwiki.com/wiki/Pruning_Speed
+- https://rimworldwiki.com/wiki/Gauranlen_tree
+
+### What this mod changes
+This setting modifies the **base gain constant** used by pruning.
+- Vanilla constant is effectively **0.01** (1%)
+- This mod’s default is **0.02** (2%) — “double pruning gain”
+
+Because it modifies the base constant, it stacks with:
+- higher **Pruning Speed**
+- higher **Plants** scaling
+
+Reminder:
+- **Pruning Speed** affects pruning performance/scaling.
+- **Pruning Connection Strength** changes how much connection you gain per hour while pruning.
+
+</details>
 
 ---
 
@@ -238,155 +454,3 @@ Some stats clamp how much a **Pawn Capacity** can affect them (e.g. Sight capped
 References:
 - https://rimworldwiki.com/wiki/Stat
 - https://rimworldwiki.com/wiki/Property:Stat_Maximum
-
----
-
-## Advanced Settings
-
-> These can break balance hard and create extreme numbers. If something goes wrong:
-> 1) disable the advanced option,
-> 2) restart RimWorld,
-> 3) retest with smaller values.
-
----
-
-### Unlimited PostProcessCurves
-
-#### What a PostProcessCurve is (vanilla)
-A **PostProcessCurve** is a curve (a list of points) applied to a stat **after all other calculations** are finished. It’s commonly used for diminishing returns / soft caps, so stats flatten out at high values.  
-Reference: https://rimworldwiki.com/wiki/Property:Post_Process_Curve
-
-#### Vanilla curve endpoints (the point you must surpass)
-Your added point only matters **after the pawn’s pre-curve stat exceeds the last vanilla X value**.
-
-These are the *last vanilla points* (X → Y) for the stats this mod extends:
-
-| Stat | Vanilla last curve point (X, Y) | What the Y value means |
-|---|---:|---|
-| **Melee Hit Chance** | (60, 0.98) | Caps at **98%** hit chance after curve |
-| **Melee Dodge Chance** | (60, 0.50) | Caps at **50%** dodge chance after curve |
-| **Shooting Accuracy (Pawn)** | (60, 0.999) | Caps near **99.9%** after curve |
-| **Hunting Stealth** | (1.0, 0.9) | Caps at **90%** hunting stealth |
-| **Medical Tend Quality** | (4.0, 2.0) | Caps at **200%** (since 1.0 = 100%) |
-| **Cooking Speed** | (20, 1.6) | Caps at **160%** from the curve stage |
-
-(These points are listed on RimWorld Wiki’s stat definitions/curve sections.)
-
-#### How the settings work in Un-Limited Reborn (important)
-Each PostProcess setting is **two numbers**:
-
-**(Point 1, Point 2)**
-
-Un-Limited Reborn extends the vanilla curve by **adding ONE extra point after the last vanilla point**.
-
-- **Point 1 (X)** = the stat’s **pre-curve** value (input into the curve)
-- **Point 2 (Y)** = the curve’s **output** at that value
-
-So you can think of it like:
-- Vanilla curve has its last point (for example Melee Hit Chance ends at **(60, 0.98)**).
-- Your setting adds a new end point, like **(100, 1.00)**.
-- Between the last vanilla point and your added point, RimWorld interpolates between the two points.
-
-It’s not “auto-fitted” into a new equation — it behaves like any other curve point.
-
-#### Concrete example (why defaults can feel weak)
-If vanilla effectively flattens at **(60, 0.999)** and you set:
-- **(100, 1.0)**
-
-Then from 60 → 100 you’re only increasing from ~99.9% → 100%, so you may barely notice it unless you’re looking closely.
-
-If instead you set:
-- **(100, 5)**
-
-Then:
-- At pre-curve 60 → output is ~0.999 (~99.9%)
-- At pre-curve 100 → output is 5 (500%)
-- Between 60 and 100, it ramps up smoothly toward 500%
-
-**TL;DR tuning:**
-- Want a **higher ceiling**? Raise **Point 2 (Y)**.
-- Want the “unlimited” part to kick in **later**? Raise **Point 1 (X)**.
-- You won’t notice changes unless you exceed the **last vanilla X value** for that stat’s curve.
-
-#### Default mod values (safe presets)
-All values are (Point 1, Point 2):
-
-| Stat | Default added point |
-|---|---|
-| **Melee Hit Chance** | **(100, 1.0)** |
-| **Melee Dodge Chance** | **(100, 1.0)** |
-| **Shooting Accuracy (Pawn)** | **(100, 1.0)** |
-| **Hunting Stealth** | **(2.0, 1.0)** |
-| **Medical Tend Quality** | **(10, 5)** |
-| **Cooking Speed** | **(100, 3)** |
-
-#### “Why didn’t changing it do anything?”
-Common reasons:
-- You haven’t exceeded the last vanilla point yet (example: melee curves often “finish” around 60).
-- The curve change may require a restart to fully re-apply, depending on load order / patch application timing.
-- Another mod may be overriding the same curve.
-
----
-
-### Change Skill Need Factors (Linear skill scaling)
-
-#### What Skill Need Factors are (vanilla)
-Some stats scale by skill using a fixed list of values for skill levels 0–20:
-- “This stat is multiplied by this skill depending on level.”  
-Reference: https://rimworldwiki.com/wiki/Property:Skill_Need_Factors
-
-This tends to give bigger gains at low levels and smaller gains near 20.
-
-#### What this setting does
-This setting converts selected stats to a **linear** model:
-
-**Final factor = Base + (BonusPerLevel × SkillLevel)**
-
-This matches the idea of RimWorld’s linear skill scaling properties:
-- https://rimworldwiki.com/wiki/Property:Skill_Base_Factor
-- https://rimworldwiki.com/wiki/Property:Skill_Bonus_Factor
-
-#### Why use it?
-- Predictable scaling (every skill level matters equally)
-- Can scale beyond skill 20 (especially if another mod/system allows higher skills)
-- In this mod: Base and Bonus can be adjusted **mid-save** when enabled
-
-#### Default mod values (Base / Bonus per level)
-| Stat | Skill | Base | Bonus/level |
-|---|---|---:|---:|
-| Mining Yield | Mining | 0.75 | 0.025 |
-| Animal Gather Yield | Animals | 0.75 | 0.025 |
-| Fishing Yield | Animals | 0.75 | 0.025 |
-| Plant Harvest Yield | Plants | 0.75 | 0.025 |
-| Pruning Speed | Plants | 0.92 | 0.01 |
-| Construct Success Chance | Construction | 0.75 | 0.025 |
-| Repair Success Chance | Construction | 0.75 | 0.025 |
-| Medical Surgery Success Chance | Medicine | 0.10 | 0.075 |
-
-Tip:
-- If pawns feel too weak early, raise **Base**.
-- If you want stronger late-game scaling, raise **Bonus/level**.
-
----
-
-### Pruning Connection Strength (Real-time gain)
-
-This option changes the **connection strength gain per hour** while pruning Gauranlen trees.
-
-#### How pruning gain works (vanilla)
-- There is a **4-hour cooldown** between pruning sessions.
-- Base connection gain per hour is **1% per Pruning Speed**, multiplied by a Plants-skill-based multiplier.  
-Reference: https://rimworldwiki.com/wiki/Pruning_Speed
-
-#### What this mod changes
-This setting modifies the **base gain constant** used by pruning.
-- Vanilla constant is effectively **0.01** (1%)
-- This mod’s default is **0.02** (2%) — “double pruning gain”
-
-Because it modifies the base constant, it stacks with:
-- higher **Pruning Speed**
-- higher **Plants** scaling
-
-Reminder:
-- **Pruning Speed** affects pruning performance/scaling.
-- **Pruning Connection Strength** changes how much connection you gain per hour while pruning.
