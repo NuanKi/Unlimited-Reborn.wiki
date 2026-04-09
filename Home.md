@@ -37,7 +37,7 @@ This Wiki documents **all mod settings**, split into:
 ### 1) `maxValue` (Stat Maximum)
 Some stats define a **maximum allowed value** (`maxValue`). In vanilla, once you hit that ceiling, stacking more bonuses won’t increase the final stat any further.
 
-**RemoveMaxValue** removes or raises that ceiling so the stat can continue scaling beyond the vanilla maximum.
+**RemoveMaxValue** removes that ceiling so the stat can continue scaling beyond the vanilla maximum.
 
 Helpful reference:
 - Stat system overview — https://rimworldwiki.com/wiki/Stat
